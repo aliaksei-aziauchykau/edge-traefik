@@ -1,0 +1,34 @@
+# Edge: attach to each app stack's external network (StreamApp, Weather). Run Set-SuperServiceConfiguration.ps1 to align .env.
+
+services:
+  edge-traefik:
+    image: traefik:v2.11
+    container_name: ${EDGE_CONTAINER_NAME:-volnyja-edge-traefik-local}
+    command:
+      - --providers.file.directory=/etc/traefik/dynamic
+      - --providers.file.watch=true
+      - --log.level=INFO
+      - --entrypoints.web.address=:80
+      - --entrypoints.websecure.address=:443
+      - --api.dashboard=true
+      - --api.insecure=true
+      - --ping=true
+    ports:
+      - "${EDGE_HTTP_PORT:-9080}:80"
+      - "${EDGE_HTTPS_PORT:-9443}:443"
+      - "${EDGE_DASHBOARD_PORT:-18080}:8080"
+    volumes:
+      # EDGE_TRAEFIK_BIND is set by automation/deploy/Deploy-Edge-Common.ps1 on Windows (/mnt/c/...). Default: relative.
+      - ${EDGE_TRAEFIK_BIND:-./traefik-dynamic.yml}:/etc/traefik/dynamic/traefik-dynamic.yml:ro
+    networks:
+      - streamapp-stacks
+      - weatherapp-stacks
+    restart: unless-stopped
+
+networks:
+  streamapp-stacks:
+    external: true
+    name: ${STREAMAPP_DOCKER_NETWORK}
+  weatherapp-stacks:
+    external: true
+    name: ${WEATHERAPP_DOCKER_NETWORK}
