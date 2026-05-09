@@ -10,6 +10,9 @@ services:
       - --log.level=INFO
       - --entrypoints.web.address=:80
       - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.letsencrypt.acme.email=${LETSENCRYPT_EMAIL:-admin@volnyja-siervisy.site}
+      - --certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json
+      - --certificatesresolvers.letsencrypt.acme.tlschallenge=true
       - --api.dashboard=true
       - --api.insecure=true
       - --ping=true
@@ -19,6 +22,7 @@ services:
       - "${EDGE_DASHBOARD_PORT:-18080}:8080"
     volumes:
       - ${EDGE_TRAEFIK_BIND:-./traefik-dynamic.yml}:/etc/traefik/dynamic/traefik-dynamic.yml:ro
+      - ${EDGE_ACME_BIND:-./letsencrypt}:/letsencrypt
     networks:
       - streamapp-stacks
       - weatherapp-stacks
