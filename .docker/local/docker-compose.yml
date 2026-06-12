@@ -23,6 +23,7 @@ services:
     networks:
       - streamapp-stacks
       - weatherapp-stacks
+      - gamesapp-stacks
     restart: unless-stopped
 
 networks:
@@ -32,3 +33,6 @@ networks:
   weatherapp-stacks:
     external: true
     name: ${WEATHERAPP_DOCKER_NETWORK}
+  gamesapp-stacks:
+    external: true
+    name: ${GAMESAPP_DOCKER_NETWORK}

@@ -2,12 +2,12 @@
 http:
   routers:
     sa:
-      rule: "Host(`ui.streamapp.local.projects.super-services.site`, `api.streamapp.local.projects.super-services.site`, `api-dev.streamapp.local.projects.super-services.site`, `ui-dev.streamapp.local.projects.super-services.site`, `grafana.streamapp.local.projects.super-services.site`, `loki.streamapp.local.projects.super-services.site`, `monitoring.streamapp.local.projects.super-services.site`, `pgadmin.streamapp.local.projects.super-services.site`, `plantuml.streamapp.local.projects.super-services.site`, `portainer.streamapp.local.projects.super-services.site`, `seq.streamapp.local.projects.super-services.site`, `gateway.streamapp.local.projects.super-services.site`, `ui.automation.streamapp.local.projects.super-services.site`)"
+      rule: "Host(`ui.streamapp.local.projects.volnyja-siervisy.site`, `api.streamapp.local.projects.volnyja-siervisy.site`, `api-dev.streamapp.local.projects.volnyja-siervisy.site`, `ui-dev.streamapp.local.projects.volnyja-siervisy.site`, `grafana.streamapp.local.projects.volnyja-siervisy.site`, `loki.streamapp.local.projects.volnyja-siervisy.site`, `monitoring.streamapp.local.projects.volnyja-siervisy.site`, `pgadmin.streamapp.local.projects.volnyja-siervisy.site`, `plantuml.streamapp.local.projects.volnyja-siervisy.site`, `portainer.streamapp.local.projects.volnyja-siervisy.site`, `seq.streamapp.local.projects.volnyja-siervisy.site`, `gateway.streamapp.local.projects.volnyja-siervisy.site`, `ui.automation.streamapp.local.projects.volnyja-siervisy.site`)"
       entryPoints:
         - web
       service: streamapp-gateway
     wa:
-      rule: "Host(`ui.weatherapp.local.projects.super-services.site`, `api.weatherapp.local.projects.super-services.site`, `gateway.weatherapp.local.projects.super-services.site`)"
+      rule: "Host(`ui.weatherapp.local.projects.volnyja-siervisy.site`, `api.weatherapp.local.projects.volnyja-siervisy.site`, `gateway.weatherapp.local.projects.volnyja-siervisy.site`)"
       entryPoints:
         - web
       service: weatherapp-gateway
