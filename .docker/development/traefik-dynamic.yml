@@ -2,16 +2,23 @@
 http:
   routers:
     sa-http:
-      rule: "Host(`ui.streamapp.dev.projects.volnyja-siervisy.site`, `api.streamapp.dev.projects.volnyja-siervisy.site`, `api-dev.streamapp.dev.projects.volnyja-siervisy.site`, `ui-dev.streamapp.dev.projects.volnyja-siervisy.site`, `grafana.streamapp.dev.projects.volnyja-siervisy.site`, `loki.streamapp.dev.projects.volnyja-siervisy.site`, `monitoring.streamapp.dev.projects.volnyja-siervisy.site`, `pgadmin.streamapp.dev.projects.volnyja-siervisy.site`, `plantuml.streamapp.dev.projects.volnyja-siervisy.site`, `portainer.streamapp.dev.projects.volnyja-siervisy.site`, `seq.streamapp.dev.projects.volnyja-siervisy.site`, `gateway.streamapp.dev.projects.volnyja-siervisy.site`, `ui.automation.streamapp.dev.projects.volnyja-siervisy.site`)"
+      rule: "Host(`ui.streamapp.dev.projects.volnyja-siervisy.site`, `api.streamapp.dev.projects.volnyja-siervisy.site`, `api-dev.streamapp.dev.projects.volnyja-siervisy.site`, `ui-dev.streamapp.dev.projects.volnyja-siervisy.site`, `auth.streamapp.dev.projects.volnyja-siervisy.site`, `grafana.streamapp.dev.projects.volnyja-siervisy.site`, `loki.streamapp.dev.projects.volnyja-siervisy.site`, `monitoring.streamapp.dev.projects.volnyja-siervisy.site`, `pgadmin.streamapp.dev.projects.volnyja-siervisy.site`, `plantuml.streamapp.dev.projects.volnyja-siervisy.site`, `portainer.streamapp.dev.projects.volnyja-siervisy.site`, `seq.streamapp.dev.projects.volnyja-siervisy.site`, `gateway.streamapp.dev.projects.volnyja-siervisy.site`, `ui.automation.streamapp.dev.projects.volnyja-siervisy.site`, `ollama.streamapp.dev.projects.volnyja-siervisy.site`)"
       entryPoints:
         - web
       service: streamapp-gateway
     sa-https:
-      rule: "Host(`ui.streamapp.dev.projects.volnyja-siervisy.site`, `api.streamapp.dev.projects.volnyja-siervisy.site`, `monitoring.streamapp.dev.projects.volnyja-siervisy.site`)"
+      rule: "Host(`ui.streamapp.dev.projects.volnyja-siervisy.site`, `api.streamapp.dev.projects.volnyja-siervisy.site`, `auth.streamapp.dev.projects.volnyja-siervisy.site`, `monitoring.streamapp.dev.projects.volnyja-siervisy.site`, `ollama.streamapp.dev.projects.volnyja-siervisy.site`)"
       entryPoints:
         - websecure
       tls:
         certResolver: letsencrypt
+        domains:
+          - main: ui.streamapp.dev.projects.volnyja-siervisy.site
+            sans:
+              - api.streamapp.dev.projects.volnyja-siervisy.site
+              - auth.streamapp.dev.projects.volnyja-siervisy.site
+              - monitoring.streamapp.dev.projects.volnyja-siervisy.site
+              - ollama.streamapp.dev.projects.volnyja-siervisy.site
       service: streamapp-gateway
     wa-http:
       rule: "Host(`ui.weatherapp.dev.projects.volnyja-siervisy.site`, `api.weatherapp.dev.projects.volnyja-siervisy.site`, `gateway.weatherapp.dev.projects.volnyja-siervisy.site`)"
@@ -25,6 +32,11 @@ http:
       tls:
         certResolver: letsencrypt
       service: weatherapp-gateway
+    ga-http:
+      rule: "Host(`ui.gamesapp.dev.projects.volnyja-siervisy.site`, `ui-dev.gamesapp.dev.projects.volnyja-siervisy.site`, `api.gamesapp.dev.projects.volnyja-siervisy.site`, `monitoring.gamesapp.dev.projects.volnyja-siervisy.site`, `gateway.gamesapp.dev.projects.volnyja-siervisy.site`)"
+      entryPoints:
+        - web
+      service: gamesapp-gateway
   services:
     streamapp-gateway:
       loadBalancer:
@@ -36,3 +48,8 @@ http:
         passHostHeader: true
         servers:
           - url: "http://weatherapp-gateway:80"
+    gamesapp-gateway:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: "http://gamesapp-gateway:80"
